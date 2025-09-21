@@ -1,36 +1,33 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import { Suspense } from "react"
-import "./globals.css"
+import type React from "react";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import { Suspense } from "react";
+import "./globals.css";
 
-const geistSans = Geist({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
-})
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-})
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   title: "RP Tech Solution - Engineering & Contracting Services",
   description:
     "Professional engineering and contracting services including HVAC, Plumbing, Gypsum, Tiles, Painting, and more. Get your free quote today!",
   generator: "v0.app",
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <>
+    <html lang="en" className={`${inter.variable} antialiased`}>
       <body className="font-sans">
         <Suspense fallback={null}>{children}</Suspense>
       </body>
     </html>
+    </>
   )
 }
